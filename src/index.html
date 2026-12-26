@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kiro</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main id="stage">
+      <!-- Speech bubble -->
+      <div id="speech-bubble" class="bubble-hidden" aria-live="polite">
+        <p id="bubble-text">Time for a water break!</p>
+        <div id="bubble-stats">
+          <span class="stat-pill">
+            <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+              <path d="M8 1.5C8 1.5 3 7.2 3 10.2a5 5 0 0 0 10 0C13 7.2 8 1.5 8 1.5Z" fill="#0EA5E9"/>
+            </svg>
+            <span id="stat-glasses">0 today</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Kiro interactive character stage -->
+      <div id="kiro-wrapper" class="state-hidden" role="button" tabindex="0" aria-label="Kiro the hydration puppy. Click to pet or drag to move.">
+        <svg id="kiro-svg" viewBox="0 0 220 190" xmlns="http://www.w3.org/2000/svg">
+          <!-- Ground shadow -->
+          <ellipse id="kiro-shadow" cx="110" cy="166" rx="52" ry="11" fill="#1E293B" opacity="0.22" />
+
+          <!-- Floor bottle shown when Kiro dramatically plays dead -->
+          <g id="kiro-bottle-floor" opacity="0">
+            <rect x="26" y="150" width="38" height="20" rx="7" transform="rotate(-14 45 160)" fill="#BAE6FD" stroke="#0284C7" stroke-width="2.5"/>
+            <rect x="30" y="154" width="22" height="12" rx="4" transform="rotate(-14 45 160)" fill="#38BDF8"/>
+            <rect x="59" y="148" width="9" height="13" rx="3" transform="rotate(-14 63 154)" fill="#0369A1"/>
+            <ellipse cx="75" cy="164" rx="8" ry="3.2" fill="#38BDF8" opacity="0.55"/>
+          </g>
+
+          <!-- Sparkles behind puppy -->
+          <g id="fx-back"></g>
+
+          <!-- Main animated puppy rig -->
+          <g id="kiro-body-rig">
+            <!-- Wagging tail -->
+            <g id="kiro-tail">
+              <path d="M148 122 Q178 106 184 82 Q192 78 190 92 Q186 122 152 135 Z" fill="#C87A45" stroke="#8C4E26" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M174 96 Q183 82 188 85 Q186 98 176 108 Z" fill="#FFF4E0"/>
+            </g>
+
+            <!-- Back legs -->
+            <g id="leg-bl">
+              <ellipse cx="86" cy="153" rx="14" ry="11" fill="#F3E1C6" stroke="#8C4E26" stroke-width="2.4"/>
+              <path d="M80 156v4 M86 157v4" stroke="#8C4E26" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <g id="leg-br">
+              <ellipse cx="136" cy="153" rx="14" ry="11" fill="#F3E1C6" stroke="#8C4E26" stroke-width="2.4"/>
+              <path d="M136 157v4 M142 156v4" stroke="#8C4E26" stroke-width="2" stroke-linecap="round"/>
+            </g>
+
+            <!-- Chubby torso -->
+            <g id="torso">
+              <ellipse cx="110" cy="126" rx="46" ry="36" fill="#FFF4E0" stroke="#8C4E26" stroke-width="2.8"/>
+              <!-- Warm cinnamon saddle spot -->
+              <ellipse cx="135" cy="116" rx="16" ry="13" transform="rotate(24 135 116)" fill="#D98B52" opacity="0.65"/>
+              <!-- Soft cream belly -->
+              <ellipse cx="106" cy="135" rx="28" ry="21" fill="#FFFBF2"/>
+              <!-- Teal collar -->
+              <path d="M77 104 Q110 120 143 104" fill="none" stroke="#0EA5E9" stroke-width="8.5" stroke-linecap="round"/>
+              <path d="M77 104 Q110 120 143 104" fill="none" stroke="#0369A1" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+              <!-- Water-drop charm tag -->
+              <g id="collar-tag">
+                <circle cx="110" cy="114" r="3" fill="#E0F2FE" stroke="#0369A1" stroke-width="1.5"/>
+                <path d="M110 116 C110 116 102 125 102 130 A8 8 0 0 0 118 130 C118 125 110 116 110 116 Z" fill="#38BDF8" stroke="#0369A1" stroke-width="2"/>
+                <ellipse cx="107.5" cy="128" rx="1.6" ry="2.8" transform="rotate(-15 107.5 128)" fill="#FFFFFF" opacity="0.8"/>
+              </g>
+            </g>
+
+            <!-- Front left paw -->
+            <g id="leg-fl">
+              <rect x="80" y="138" width="22" height="24" rx="11" fill="#FFF4E0" stroke="#8C4E26" stroke-width="2.5"/>
+              <path d="M87 156v5 M94 156v5" stroke="#8C4E26" stroke-width="2" stroke-linecap="round"/>
+            </g>
+
+            <!-- Head group (tilts around neck joint 110, 95) -->
+            <g id="kiro-head">
+              <!-- Floppy left ear -->
+              <g id="ear-left">
+                <path d="M74 62 C52 60 40 84 44 108 C47 122 62 124 69 111 C74 100 76 79 74 62 Z" fill="#B56834" stroke="#7A411E" stroke-width="2.6" stroke-linejoin="round"/>
+                <path d="M67 74 C55 77 50 93 53 107 C58 106 64 96 67 74 Z" fill="#E39A6C" opacity="0.45"/>
+              </g>
+              <!-- Floppy right ear -->
+              <g id="ear-right">
+                <path d="M146 62 C168 60 180 84 176 108 C173 122 158 124 151 111 C146 100 144 79 146 62 Z" fill="#C87A45" stroke="#7A411E" stroke-width="2.6" stroke-linejoin="round"/>
+                <path d="M153 74 C165 77 170 93 167 107 C162 106 156 96 153 74 Z" fill="#EBA97B" opacity="0.45"/>
+              </g>
+
+              <!-- Chubby head silhouette -->
+              <path d="M64 78 C64 46 86 34 110 34 C134 34 156 46 156 78 C156 102 138 114 110 114 C82 114 64 102 64 78 Z" fill="#FFF4E0" stroke="#8C4E26" stroke-width="2.8"/>
+
+              <!-- Warm cinnamon eye patch -->
+              <ellipse cx="90" cy="73" rx="19" ry="21" transform="rotate(-10 90 73)" fill="#D98B52" opacity="0.62"/>
+
+              <!-- Cute tuft on top -->
+              <path d="M104 35 Q108 24 114 33 Q119 26 121 36" fill="#FFF4E0" stroke="#8C4E26" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- Expressive eyebrows -->
+              <g id="eyebrows">
+                <path id="brow-left" d="M81 58 Q89 54 97 58" fill="none" stroke="#7A411E" stroke-width="2.6" stroke-linecap="round"/>
+                <path id="brow-right" d="M123 58 Q131 54 139 58" fill="none" stroke="#7A411E" stroke-width="2.6" stroke-linecap="round"/>
+              </g>
+
+              <!-- Open eyes (cursor-following pupils + blinking eyelids) -->
+              <g id="eyes-open">
+                <g id="eye-left">
+                  <circle cx="90" cy="74" r="10.2" fill="#FFFFFF" stroke="#5A3921" stroke-width="1.8"/>
+                  <g id="pupil-left">
+                    <circle cx="90" cy="74" r="7.4" fill="#3D2B1F"/>
+                    <circle cx="87.2" cy="70.8" r="2.7" fill="#FFFFFF"/>
+                    <circle cx="93.2" cy="77.2" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+                  </g>
+                  <g class="watery-glint" opacity="0">
+                    <circle cx="87" cy="70" r="3.8" fill="#FFFFFF"/>
+                    <path d="M83 80 Q90 84 97 80" fill="none" stroke="#7DD3FC" stroke-width="2.2" stroke-linecap="round"/>
+                  </g>
+                  <ellipse id="lid-left" cx="90" cy="74" rx="11.2" ry="11.2" fill="#D98B52" opacity="0"/>
+                </g>
+
+                <g id="eye-right">
+                  <circle cx="130" cy="74" r="10.2" fill="#FFFFFF" stroke="#5A3921" stroke-width="1.8"/>
+                  <g id="pupil-right">
+                    <circle cx="130" cy="74" r="7.4" fill="#3D2B1F"/>
+                    <circle cx="127.2" cy="70.8" r="2.7" fill="#FFFFFF"/>
+                    <circle cx="133.2" cy="77.2" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+                  </g>
+                  <g class="watery-glint" opacity="0">
+                    <circle cx="127" cy="70" r="3.8" fill="#FFFFFF"/>
+                    <path d="M123 80 Q130 84 137 80" fill="none" stroke="#7DD3FC" stroke-width="2.2" stroke-linecap="round"/>
+                  </g>
+                  <ellipse id="lid-right" cx="130" cy="74" rx="11.2" ry="11.2" fill="#FFF4E0" opacity="0"/>
+                </g>
+              </g>
+
+              <!-- Happy curved eyes (^ ^) -->
+              <g id="eyes-happy" opacity="0">
+                <path d="M81 76 Q90 65 99 76" fill="none" stroke="#3D2B1F" stroke-width="3.6" stroke-linecap="round"/>
+                <path d="M121 76 Q130 65 139 76" fill="none" stroke="#3D2B1F" stroke-width="3.6" stroke-linecap="round"/>
+              </g>
+
+              <!-- Play-dead comical X eyes -->
+              <g id="eyes-dead" opacity="0">
+                <path d="M83 67 L97 81 M97 67 L83 81" stroke="#3D2B1F" stroke-width="3.4" stroke-linecap="round"/>
+                <path d="M123 67 L137 81 M137 67 L123 81" stroke="#3D2B1F" stroke-width="3.4" stroke-linecap="round"/>
+              </g>
+
+              <!-- Cheek blush -->
+              <g id="cheek-blush">
+                <ellipse cx="77" cy="88" rx="9" ry="5.5" fill="#FF9AA2" opacity="0.58"/>
+                <ellipse cx="143" cy="88" rx="9" ry="5.5" fill="#FF9AA2" opacity="0.58"/>
+              </g>
+
+              <!-- Snout & nose -->
+              <ellipse cx="110" cy="91" rx="20" ry="14" fill="#FFFBF2"/>
+              <path d="M102 85 Q110 80 118 85 Q118 92 110 93 Q102 92 102 85 Z" fill="#3D2B1F"/>
+              <ellipse cx="107" cy="85" rx="2.8" ry="1.6" fill="#FFFFFF" opacity="0.6"/>
+
+              <!-- Mouth variants -->
+              <g id="mouth-smile">
+                <path d="M101 97 Q105.5 103 110 98 Q114.5 103 119 97" fill="none" stroke="#3D2B1F" stroke-width="2.6" stroke-linecap="round"/>
+              </g>
+              <g id="mouth-whine" opacity="0">
+                <path d="M103 102 Q110 96 117 102" fill="none" stroke="#3D2B1F" stroke-width="2.6" stroke-linecap="round"/>
+              </g>
+              <g id="mouth-pant" opacity="0">
+                <path d="M101 96 Q110 107 119 96 Z" fill="#6E3B2B" stroke="#3D2B1F" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M105.5 100 Q110 110 114.5 100" fill="#FF7C8E"/>
+              </g>
+              <g id="mouth-drink" opacity="0">
+                <circle cx="110" cy="99" r="4.5" fill="#6E3B2B" stroke="#3D2B1F" stroke-width="2"/>
+              </g>
+              <g id="mouth-dead" opacity="0">
+                <path d="M101 99 L119 99" stroke="#3D2B1F" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M111 99 C112 109 119 109 118 99 Z" fill="#FF7C8E" stroke="#3D2B1F" stroke-width="1.8"/>
+              </g>
+            </g>
+
+            <!-- Front right paw & reusable water bottle -->
+            <g id="leg-fr">
+              <g id="kiro-bottle">
+                <rect x="129" y="102" width="24" height="40" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.4"/>
+                <rect id="bottle-water" x="132" y="114" width="18" height="25" rx="5" fill="#38BDF8"/>
+                <rect x="134" y="106" width="4" height="28" rx="2" fill="#FFFFFF" opacity="0.55"/>
+                <rect x="134" y="95" width="14" height="9" rx="3" fill="#0369A1"/>
+                <path d="M141 120 C141 120 137 125 137 127.5 A4 4 0 0 0 145 127.5 C145 125 141 120 141 120 Z" fill="#FFFFFF" opacity="0.82"/>
+              </g>
+              <rect x="118" y="132" width="23" height="25" rx="11" fill="#FFF4E0" stroke="#8C4E26" stroke-width="2.5"/>
+              <path d="M126 151v5 M133 151v5" stroke="#8C4E26" stroke-width="2" stroke-linecap="round"/>
+            </g>
+          </g>
+
+          <!-- Foreground FX: hearts, tears, bark rings, spinning play-dead stars -->
+          <g id="fx-front">
+            <g id="fx-dizzy" opacity="0">
+              <text x="64" y="34" font-size="16" fill="#F59E0B">✦</text>
+              <text x="110" y="22" font-size="14" fill="#38BDF8">✦</text>
+              <text x="148" y="36" font-size="16" fill="#F59E0B">✦</text>
+            </g>
+            <g id="fx-tear" opacity="0">
+              <path d="M77 77 C77 77 72 84 72 87.5 A5 5 0 0 0 82 87.5 C82 84 77 77 77 77 Z" fill="#38BDF8" stroke="#0284C7" stroke-width="1.2"/>
+            </g>
+            <g id="fx-bark" opacity="0">
+              <path d="M164 66 Q174 72 166 80" fill="none" stroke="#0EA5E9" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M172 60 Q186 72 174 86" fill="none" stroke="#0EA5E9" stroke-width="2.4" stroke-linecap="round" opacity="0.7"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Action buttons -->
+      <div id="controls" class="controls-hidden">
+        <button id="btn-drank" class="btn btn-primary" type="button" aria-label="I drank" title="I drank">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M12 2.5C12 2.5 5 10.2 5 15a7 7 0 0 0 14 0c0-4.8-7-12.5-7-12.5Z" fill="currentColor"/>
+            <path d="M9.3 15.6a2.8 2.8 0 0 1 1.1-2.5" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button id="btn-snooze" class="btn btn-secondary" type="button" aria-label="Snooze 5 min" title="Snooze 5 min">
+          <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+            <path d="M11 3.2h6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+            <path d="M14 3.2v3" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+            <path d="M21 6.8l2 2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+            <circle cx="14" cy="15.8" r="9.4" fill="none" stroke="currentColor" stroke-width="2.1"/>
+            <text x="14" y="19.3" text-anchor="middle" font-size="10.2" font-weight="800" fill="currentColor" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">+5</text>
+          </svg>
+        </button>
+      </div>
+    </main>
+
+    <script src="audio.js"></script>
+    <script src="character.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

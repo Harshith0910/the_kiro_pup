@@ -1,0 +1,15 @@
+# Rust / Tauri build artifacts
+src-tauri/target/
+src-tauri/gen/
+
+# Generated platform icons (optional: remove if you want generated icons in git)
+# src-tauri/icons/*.png
+# src-tauri/icons/*.ico
+# src-tauri/icons/*.icns
+
+# OS & editor files
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
